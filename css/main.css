@@ -10,6 +10,7 @@
     --languageBoxTheme: rgba(15,15,15,0.8);
     --textColour: white;
     --feintTextColour: grey;
+    --feintBorderColour: rgb(50, 50, 50);
 
     --projectTheme: rgb(35,35,35);
     --projectEvenTheme: rgb(30,35,35);
@@ -444,7 +445,7 @@ footer {
     border-radius: 4px;
     font-size: 20px;
     margin-bottom: 10px;
-    transition: 0.3s ease-in-out transform;
+    transition: 0.3s ease-in-out transform, 0.1s ease-in-out background, 0.1s ease-in-out box-shadow;
     background-color: var(--projectTheme);
 }
 .nav .links .link:nth-child(even) {
@@ -455,6 +456,10 @@ footer {
     background-color: rgba(0, 255, 255, 0.2);
     cursor: pointer;
     transform: translate(5px, 0);
+}
+.nav .navigation_bar {
+    width: 100%;
+    padding: 14px 0;
 }
 
 .projectInfoGrid .content {
@@ -467,6 +472,14 @@ footer {
     background-color: var(--mainTheme);
     height: 80vh;
     border-radius: 15px;
+    padding: 0.5rem 2rem;
+}
+.projectInfoGrid .content .projectInfo hr {
+    border: 1px solid var(--feintBorderColour);
+}
+.projectInfo h1 .year {
+    font-size: 16px;
+    color: var(--feintTextColour);
 }
 
 @media screen and (min-width: 2000px) {
@@ -477,4 +490,38 @@ footer {
     .projectInfoGrid .nav {
         grid-area: 1 / 1 / 6 / 2;
     }
+}
+
+.imageCarousel {
+    position: relative;
+    margin: auto;
+    width: 80%;
+    height: 450px;
+    overflow: hidden;
+}
+.imageCarousel .images {
+    width: 100%;
+    height: 100%;
+}
+.imageCarousel .image {
+    display: none;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+}
+.imageCarousel .image.active {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.imageCarousel .image img {
+    width: 100%;
+    height: 400px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+.imageCarousel .image .label {
+    height: 30px;
+    margin: 10px 0;
+    text-align: center;
 }

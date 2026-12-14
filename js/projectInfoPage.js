@@ -46,6 +46,31 @@ function loadProjectToPage(projectIdx) {
     // REmove active class from all links, then add to selected.
     document.querySelectorAll(".projectList .link").forEach(p => p.classList.remove("active"));
     const navEl = document.querySelector(`.projectList .link[data-idx='${projectIdx}']`);
-    console.log(navEl);
     navEl.classList.add("active");
+
+    const container = document.querySelector(".content .projectInfo");
+    container.innerHTML = `
+        <h1>${p.name} <span class="year">${p.year}</span></h1>
+        <hr>
+
+        <p>${p.description}</p>
+    `;
+
+    if (p.assets.length > 0) {
+        const images = new ImageCarousel();
+        images.addImages(...p.assets.map(a => {
+            return {
+                description: a.desc,
+                source: `assets/projects/${a.filename}`
+            };
+        }));
+        
+        images.addTo(container);
+
+        setInterval(() => images.next(), 2000);
+    }
 }
+
+// Load project on page load if specified in url.
+const preActive = getActiveProject();
+if (preActive != null) loadProjectToPage(preActive);

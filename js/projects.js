@@ -40,7 +40,6 @@ function updateProjectsList() {
 
             // updateProjectInfo(projectIndex, ".projects");
             // window.history.pushState(null, null, "projects.html");
-            // window.location = "projects.html?p="+projectIndex;
             window.location = `projectInfo.html?p=${projectIndex}`;
         }
 
