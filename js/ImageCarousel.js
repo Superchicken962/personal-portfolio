@@ -83,7 +83,8 @@ class ImageCarousel {
             const diff = (ev.clientX - startDragX);
 
             // Essentially do not do the swipe if the difference is minimal - leave it as a click instead.
-            if (Math.abs(diff) <= 5) {
+            if (Math.abs(diff) <= 50) {
+                this.#swiping = false;
                 return;
             }
 
@@ -104,11 +105,12 @@ class ImageCarousel {
         this.#element.querySelectorAll(".images .image").forEach(el => el.addEventListener("touchend", (ev) => {
             const diff = (ev.changedTouches[0].screenX - startDragX);
 
-            if (Math.abs(diff) <= 5) {
+            if (Math.abs(diff) <= 50) {
+                this.#swiping = false;
                 return;
             }
-            this.#swiping = true;
 
+            this.#swiping = true;
             const dir = (diff > 0) ? "right" : "left";
 
             if (dir == "left") {

@@ -548,6 +548,7 @@ footer {
 .imageCarousel .image.preexpanded img {
     width: 0%;
 }
+/* When image is 'expanded' on click. */
 .imageCarousel .image.expanded img {
     transition: 0.3s ease-in-out border-radius, 0.3s ease-in-out width;
 
@@ -556,11 +557,12 @@ footer {
     position: absolute;
     top:0;bottom:0;left:0;right:0;
     width: fit-content;
-    height: fit-content;
     box-shadow: 5px 5px 10px 5px black;
-    width: 80%;
     border-radius: 10px;    
     z-index: 10;
+
+    max-width: 90%;
+    height: auto;
 }
 .pageBackdrop {
     display: block;
