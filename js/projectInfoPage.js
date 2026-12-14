@@ -11,6 +11,7 @@ function populateProjectNav() {
         el.className = "link";
         el.setAttribute("data-idx", i);
         if (active == i) el.classList.add("active");
+        if (p.favourite) el.classList.add("favourite");
 
         el.innerHTML = `
             <span class="name">${p.name}</span>

@@ -1,6 +1,6 @@
 const Projects = [
     {
-        "name": "Adelaide Bus Tracker Website",
+        "name": "Adelaide Bus Tracker",
         "description": "Uses the Adelaide Metro API to show arrivals at stops, live vehicles and vehicle information. Vehicle data is regularly monitored and saved to a database to show last performed trips and such.<br><br>\
         I am always striving to improve it, adding new features and working on existing ones! In recent months, the UI has been massively improved upon. More information can be found on the\
         websites <a class='link' href='https://adelaidebustracker.com/updates' target='_blank'>updates page</a>.",
@@ -32,7 +32,8 @@ const Projects = [
             {"desc": "Page for seeing all vehicles with a specific build", "filename": "adelaidebuswebsite_image12.PNG"},
         ],
         "private": false,
-        "viewonline": "https://adelaidebustracker.com/"
+        "viewonline": "https://adelaidebustracker.com/",
+        favourite: true
     },
     {
         "name": "Minecraft Web Integration",
