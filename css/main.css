@@ -440,15 +440,21 @@ footer {
     margin: auto;
     color: white;
     text-decoration: none;
-    background-color: var(--primaryButtonTheme);
     padding: 8px 12px;
     border-radius: 4px;
     font-size: 20px;
     margin-bottom: 10px;
+    transition: 0.3s ease-in-out transform;
+    background-color: var(--projectTheme);
 }
-.nav .links .link:hover {
-    background-color: var(--primaryButtonBorderTheme);
+.nav .links .link:nth-child(even) {
+    background-color: var(--projectEvenTheme);
+}
+.nav .links .link:hover, .nav .links .link.active {
+    box-shadow: 0 0 10px aqua;
+    background-color: rgba(0, 255, 255, 0.2);
     cursor: pointer;
+    transform: translate(5px, 0);
 }
 
 .projectInfoGrid .content {
