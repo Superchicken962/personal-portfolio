@@ -72,12 +72,11 @@ class ImageCarousel {
         let startDragX = 0;
 
         // Swipe for computer is drag.
-        this.#element.querySelectorAll(".images .image").forEach(el => el.addEventListener("dragstart", (ev) => {
+        this.#element.querySelectorAll(".images .image").forEach(el => el.addEventListener("pointerdown", (ev) => {
+            ev.preventDefault();
             startDragX = ev.clientX;
         }));
-        this.#element.querySelectorAll(".images .image").forEach(el => el.addEventListener("dragend", (ev) => {
-            ev.preventDefault();
-            
+        this.#element.querySelectorAll(".images .image").forEach(el => el.addEventListener("pointerup", (ev) => {
             const dir = ((ev.clientX - startDragX) > 0) ? "right" : "left";
             if (dir == "left") {
                 this.next();
