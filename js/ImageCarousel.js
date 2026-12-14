@@ -77,7 +77,15 @@ class ImageCarousel {
             startDragX = ev.clientX;
         }));
         this.#element.querySelectorAll(".images .image").forEach(el => el.addEventListener("pointerup", (ev) => {
-            const dir = ((ev.clientX - startDragX) > 0) ? "right" : "left";
+            const diff = (ev.clientX - startDragX);
+
+            // Essentially do not do the swipe if the difference is minimal - leave it as a click instead.
+            if (Math.abs(diff) <= 5) {
+                return;
+            }
+
+            const dir = (diff > 0) ? "right" : "left";
+
             if (dir == "left") {
                 this.next();
             } else {
@@ -99,6 +107,9 @@ class ImageCarousel {
             }
         }));
 
+        this.#element.querySelectorAll(".images .image").forEach(el => el.addEventListener("click", (ev) => {
+            // TODO: Expand image or something.
+        }));
     }
 
     /**
