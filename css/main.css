@@ -10,6 +10,7 @@
     --languageBoxTheme: rgba(15,15,15,0.8);
     --textColour: white;
     --feintTextColour: grey;
+    --feintBorderColour: rgb(50, 50, 50);
 
     --projectTheme: rgb(35,35,35);
     --projectEvenTheme: rgb(30,35,35);
@@ -262,12 +263,17 @@ footer {
     color: white;
     text-decoration: none;
     cursor: default;
+    text-align: left;
 }
 .portfolio_navigation .page:any-link:hover {
     background: var(--pageButtonThemeHoverBackground);
     box-shadow: 0 0 10px var(--pageButtonThemeHover);
     cursor: pointer;
     transform: translate(0, -20px);
+}
+.portfolio_navigation .page p {
+    border-left: 2px solid rgb(96, 96, 96);
+    padding-left: 8px;
 }
 
 .navigation_bar {
@@ -401,4 +407,253 @@ footer {
 .tryout_website_notice a:has(b) {
     color: white;
     text-decoration: none;
+}
+
+.projectInfoGrid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: repeat(5, 1fr);
+    grid-column-gap: 0px;
+    grid-row-gap: 0px;
+}
+
+.nav {
+    grid-area: 1 / 1 / 6 / 3;
+    margin: 2rem;
+}
+.nav .aboutMe {
+    background-color: var(--mainTheme);
+    padding: 8px 16px;
+    border-radius: 15px;
+    height: 20%;
+    min-height: 150px;
+    overflow-y: auto;
+}
+.nav .links {
+    display: block;
+    background-color: var(--mainTheme);
+    margin-top: 20px;
+    border-radius: 15px;
+    padding: 8px 16px;
+    height: 550px;
+    overflow-y: auto;
+}
+.nav .links .link {
+    display: block;
+    margin: auto;
+    color: white;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 20px;
+    margin-bottom: 10px;
+    transition: 0.3s ease-in-out transform, 0.1s ease-in-out background, 0.1s ease-in-out box-shadow;
+    background-color: var(--projectTheme);
+}
+.nav .links .link:nth-child(even) {
+    background-color: var(--projectEvenTheme);
+}
+.nav .links .link:hover, .nav .links .link.active {
+    box-shadow: 0 0 10px aqua;
+    background-color: rgba(0, 255, 255, 0.2);
+    cursor: pointer;
+    transform: translate(5px, 0);
+}
+.nav .navigation_bar {
+    width: 100%;
+    padding: 14px 0;
+}
+.nav .links .link.favourite::before {
+    font-family: FontAwesome;
+    content: "\f005";
+    font-size: 10px;
+    vertical-align: top;
+    color: gold;
+}
+
+.projectInfoGrid .content {
+    grid-area: 1 / 3 / 6 / 6;
+    margin: 2rem;
+}
+
+.projectInfoGrid .content .projectInfo {
+    display: block;
+    background-color: var(--mainTheme);
+    height: 100%;
+    border-radius: 15px;
+    padding: 0.5rem 2rem;
+}
+.projectInfoGrid .content .projectInfo hr {
+    border: 1px solid var(--feintBorderColour);
+}
+.projectInfo h1 .year {
+    font-size: 16px;
+    color: var(--feintTextColour);
+}
+
+@media screen and (min-width: 2000px) {
+    .projectInfoGrid .content {
+        grid-area: 1 / 2 / 6 / 6;
+    }
+
+    .projectInfoGrid .nav {
+        grid-area: 1 / 1 / 6 / 2;
+    }
+
+    .imageCarousel {
+        width: 50% !important;
+    }
+}
+
+.imageCarousel {
+    position: relative;
+    width: 80%;
+    height: 470px;
+    overflow: hidden;
+}
+.imageCarousel .images {
+    width: 100%;
+    height: 100%;
+    background-color: var(--secondaryTheme);
+    padding: 8px 12px;
+    box-sizing: border-box;
+    margin: auto;
+    border-radius: 10px;
+}
+.imageCarousel .image {
+    display: none;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+}
+.imageCarousel .image.active {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.imageCarousel .image img {
+    width: 100%;
+    height: 400px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+.imageCarousel .image .label {
+    height: 50px;
+    margin: 10px 0;
+    text-align: center;
+}
+.imageCarousel:has(.image.expanded) {
+    position: unset;
+}
+.imageCarousel .image.preexpanded img {
+    max-width: 0%;
+}
+/* When image is 'expanded' on click. */
+.imageCarousel .image.expanded img {
+    transition: 0.3s ease-in-out border-radius, 0.3s ease-in-out max-width;
+
+    display: block;
+    margin: auto;
+    position: absolute;
+    top:0;bottom:0;left:0;right:0;
+    width: fit-content;
+    box-shadow: 5px 5px 10px 5px black;
+    border-radius: 10px;    
+    z-index: 10;
+
+    max-width: 90%;
+    height: auto;
+}
+.pageBackdrop {
+    display: block;
+    margin: auto;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top:0;bottom:0;left:0;right:0;
+    background-color: rgba(0, 0, 0, 0.7);
+}
+
+.imageCarousel .buttons .button {
+    display: flex;
+    margin: auto;
+    position: absolute;
+    top:0;bottom:0;
+    background-color: var(--projectEvenTheme);
+    height: 30px;
+    width: 30px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    z-index: 10;
+}
+.imageCarousel .buttons .button:hover {
+    background-color: var(--projectHoverBackground);
+    box-shadow: 0 0 10px aqua;
+    background-color: rgba(0, 255, 255, 0.2);
+    cursor: pointer;
+}
+
+.imageCarousel .buttons .button.next { right: 10px; }
+.imageCarousel .buttons .button.prev { left: 10px; }
+
+a.link, .hyperlink {
+    color: rgb(18, 138, 218);
+}
+a.link:hover, .hyperlink:hover {
+    color: rgb(7, 110, 179);
+}
+
+.hidden {
+    display: none !important;
+}
+
+@media screen and (max-width: 768px) {
+    .projectInfoGrid .content {
+        grid-area: 3 / 1 / 6 / 6;
+    }
+
+    .projectInfoGrid .nav {
+        grid-area: 1 / 1 / 3 / 6;
+    }
+
+    .projectInfo {
+        height: fit-content !important;
+    }
+    
+    .imageCarousel {
+        width: 100%;
+    }
+
+    .projectInfoGrid {
+        grid-template-columns: repeat(5, 1fr);
+        grid-template-rows: repeat(4, 1fr);
+        grid-column-gap: 0px;
+        grid-row-gap: 0px;
+    }
+}
+
+.notices {
+    display: block;
+}
+.notices .notice {
+    display: block;
+    margin: auto;
+    height: fit-content;
+    min-height: 100px;
+    padding: 4px 12px;
+    background-color: rgba(128, 128, 128, 0.2);
+    border-radius: 15px;
+    box-shadow: 2px 2px rgba(128, 128, 128, 0.6);
+    margin-bottom: 10px;
+}
+.notices .notice .date {
+    display: block;
+    margin: auto;
+    margin-top: -15px;
+    color: var(--feintTextColour);
+}
+.notices .notice .content {
+    display: block;
+    margin: 1rem 0;
 }

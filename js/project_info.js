@@ -14,13 +14,13 @@ function updateProjectInfo(projectId, selector) {
 
     <h1>${project.name}</h1>
     <div class="languages">
-        ${project.languages.map(language => `<span class="language ${language}"><span class="language_icon useIcon" style="background-image: url(${languageInfo[language].icon}); background-color: ${languageInfo[language].colour}"></span> ${language}</span>`).join("")}
+        ${project.languages.map(language => `<span class="language ${language}"><span class="language_icon useIcon" style="background-image: url(../${languageInfo[language].icon}); background-color: ${languageInfo[language].colour}"></span> ${language}</span>`).join("")}
     </div>
 
     <p>${project.description_long || project.description}</p>
 
     <div class="assets">
-        ${(project.assets) ? project.assets.map(asset => `<div class="asset"><img class="asset_img" src="assets/projects/${asset.filename}"/><p>${asset.desc}</p></div>`).join("") : "<i>No Images Available</i>"}
+        ${(project.assets) ? project.assets.map(asset => `<div class="asset"><img class="asset_img" src="../assets/projects/${asset.filename}"/><p>${asset.desc}</p></div>`).join("") : "<i>No Images Available</i>"}
     </div>
     `;
     

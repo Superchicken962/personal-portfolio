@@ -1,13 +1,7 @@
-let _run = true;
-
-if (typeof Projects == "undefined" || typeof updateProjectInfo == "undefined") {
-    console.error("Missing script(s)! Please include 'includes/Projects.js' and 'project_info.js'!");
-    _run = false;
-}
-
+/**
+ * Requires 'Projects.js' and 'project_info.js' imported to work.
+ */
 function updateProjectsList() {
-    if (!_run) return;
-
     let searchParams = new URLSearchParams(window.location.search);
     let givenProjectId = searchParams.get("p");
 
@@ -25,20 +19,25 @@ function updateProjectsList() {
         proj_div.className = "project";
 
         proj_div.innerHTML = `
-        <div class="content">
-            <h2>${project.name} <span class="purpose">${project.purpose} ${(project.private) ? "<span title='Not Public'>🔒</span>" : ""}</span></h2>
-            <p>${project.description}</p>
+            <div class="content">
+                <h2>${project.name} <span class="purpose">${project.purpose} ${(project.private) ? "<span title='Not Public'>🔒</span>" : ""}</span></h2>
+                <p>${project.description}</p>
 
-            <div class="languages">
-                <!-- Remove 'useIcon' from span class to use coloured circles instead -->
-                ${project.languages.map(language => `<span class="language ${language}"><span class="language_icon useIcon" style="background-image: url(${languageInfo[language].icon}); background-color: ${languageInfo[language].colour}"></span> ${language}</span>`).join("")}
-            </div>
+                <div class="languages">
+                    <!-- Remove 'useIcon' from span class to use coloured circles instead -->
+                    ${project.languages.map(language => {
+                        const iconUrl = languageInfo[language]?.icon;
+                        const colour = languageInfo[language]?.colour;
 
-            <div class="badges">
-                ${(project.github) ? `<a class="github" href="${project.github}" target="_blank" title="Github Repository"></a>` : ""}
-                ${(project.viewonline === Infinity) ? `<a class="viewonline" href="${project.viewonline}" target="_blank" title="View Live"></a>` : ""}
+                        return `<span class="language ${language}"><span class="language_icon useIcon" style="background-image: url(../${iconUrl}); background-color: ${colour}"></span> ${language}</span>`;
+                    }).join("")}
+                </div>
+
+                <div class="badges">
+                    ${(project.github) ? `<a class="github" href="${project.github}" target="_blank" title="Github Repository"></a>` : ""}
+                    ${(project.viewonline === Infinity) ? `<a class="viewonline" href="${project.viewonline}" target="_blank" title="View Live"></a>` : ""}
+                </div>
             </div>
-        </div>
         `;
 
         proj_div.onclick = function() {
@@ -46,7 +45,7 @@ function updateProjectsList() {
 
             // updateProjectInfo(projectIndex, ".projects");
             // window.history.pushState(null, null, "projects.html");
-            window.location = "projects.html?p="+projectIndex;
+            window.location = `projects.html?p=${projectIndex}`;
         }
 
         // 'stopPropagation' for each button that opens a url. This stops the div from registering a click when the button is clicked, so the user does not open the project as well as visiting the github repository
@@ -76,7 +75,9 @@ const languageInfo = {
     "JavaScript": {"colour": "yellow", "icon": "assets/languages/javascript.png"},
     "Node.js": {"colour": "green", "icon": "assets/languages/nodejs_2.png"},
     "C#": {"colour": "lime", "icon": "assets/languages/cs.png"},
-    "Java": {"colour": "goldenrod", "icon": "assets/languages/java.webp"}
+    "Java": {"colour": "goldenrod", "icon": "assets/languages/java.webp"},
+    "Electron": {"colour": "grey", "icon": "assets/languages/electron.webp"},
+    "Express.js": {"colour": "red", "icon": "assets/languages/expressjs.png"}
 };
 
 updateProjectsList();
