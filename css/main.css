@@ -546,11 +546,11 @@ footer {
     position: unset;
 }
 .imageCarousel .image.preexpanded img {
-    width: 0%;
+    max-width: 0%;
 }
 /* When image is 'expanded' on click. */
 .imageCarousel .image.expanded img {
-    transition: 0.3s ease-in-out border-radius, 0.3s ease-in-out width;
+    transition: 0.3s ease-in-out border-radius, 0.3s ease-in-out max-width;
 
     display: block;
     margin: auto;
