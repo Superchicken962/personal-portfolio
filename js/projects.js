@@ -1,13 +1,7 @@
-let _run = true;
-
-if (typeof Projects == "undefined" || typeof updateProjectInfo == "undefined") {
-    console.error("Missing script(s)! Please include 'includes/Projects.js' and 'project_info.js'!");
-    _run = false;
-}
-
+/**
+ * Requires 'Projects.js' and 'project_info.js' imported to work.
+ */
 function updateProjectsList() {
-    if (!_run) return;
-
     let searchParams = new URLSearchParams(window.location.search);
     let givenProjectId = searchParams.get("p");
 
