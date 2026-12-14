@@ -52,6 +52,8 @@ class ImageCarousel {
             `;
         }).join("");
 
+        this.#initImageSwipe();
+
         // Hide buttons if there is no more than 1 image.
         const { next, prev } = this.#getButtons();
         if (this.#images.length > 1) {
@@ -61,6 +63,43 @@ class ImageCarousel {
             next.classList.add("hidden");
             prev?.classList.add("hidden");
         }
+    }
+
+    /**
+     * Initialises swipe to change image.
+     */
+    #initImageSwipe() {
+        let startDragX = 0;
+
+        // Swipe for computer is drag.
+        this.#element.querySelectorAll(".images .image").forEach(el => el.addEventListener("dragstart", (ev) => {
+            startDragX = ev.clientX;
+        }));
+        this.#element.querySelectorAll(".images .image").forEach(el => el.addEventListener("dragend", (ev) => {
+            ev.preventDefault();
+            
+            const dir = ((ev.clientX - startDragX) > 0) ? "right" : "left";
+            if (dir == "left") {
+                this.next();
+            } else {
+                this.previous();
+            }
+        }));
+
+        // Swipe for mobile is touch.
+        this.#element.querySelectorAll(".images .image").forEach(el => el.addEventListener("touchstart", (ev) => {
+            startDragX = ev.changedTouches[0].screenX;
+        }));
+        this.#element.querySelectorAll(".images .image").forEach(el => el.addEventListener("touchend", (ev) => {
+            const dir = ((ev.changedTouches[0].screenX - startDragX) > 0) ? "right" : "left";
+
+            if (dir == "left") {
+                this.next();
+            } else {
+                this.previous();
+            }
+        }));
+
     }
 
     /**
