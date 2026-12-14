@@ -1,5 +1,87 @@
 const Projects = [
     {
+        "name": "Adelaide Bus Tracker Website",
+        "description": "Uses the Adelaide Metro API to show arrivals at stops, live vehicles and vehicle information. Vehicle data is regularly monitored and saved to a database to show last performed trips and such.<br><br>Note: Images are very outdated, and are pending an update.",
+        "purpose": "School Assignment / Personal",
+        "year": "2023-2026",
+        "skills_developed": [
+            "Express.js",
+            "Relational Databases in SQL"
+        ],
+        "languages": [
+            "HTML",
+            "CSS",
+            "JavaScript",
+            "Node.js",
+        ],
+        "assets": [
+            {"desc": "List of vehicles in service", "filename": "adelaidebuswebsite_image1.PNG"},
+            {"desc": "Map of vehicles in service", "filename": "adelaidebuswebsite_image1_2.PNG"},
+            {"desc": "Stops resulting from a search of 'd2'", "filename": "adelaidebuswebsite_image2.PNG"},
+            {"desc": "Stop information with next & previous arrivals and any service alerts that may apply to a route stopping there", "filename": "adelaidebuswebsite_image3.PNG"},
+            {"desc": "Favourite stops and vehicles for logged in users", "filename": "adelaidebuswebsite_image4.PNG"},
+            {"desc": "'Last seen' vehicle information - Vehicle positions are stored in the database when in service, then retrieved if not in service when accessing the page", "filename": "adelaidebuswebsite_image5.PNG"},
+            {"desc": "Last seen 'sectors' for a vehicle - shows punctuality across route over 8 sections", "filename": "adelaidebuswebsite_image6.PNG"},
+            {"desc": "Trip information, with expandable stops list and the trip block which contains other trips that may be performed before/after this. Additionally, hovering over / clicking previous vehicles will show which trips it performed.", "filename": "adelaidebuswebsite_image7.PNG"},
+            {"desc": "Live vehicle information - show vehicle position on map, with the next stops and it's punctuality", "filename": "adelaidebuswebsite_image8.PNG"},
+        ],
+        "private": false,
+        "viewonline": "https://adelaidebustracker.com/"
+    },
+    {
+        "name": "Minecraft Web Integration",
+        "description": "Plugin I created while learning Java/Spigot MC for my minecraft server with friends. I also created a logs website, where the plugin would send POST requests of some events to the web server for logging.",
+        "purpose": "Personal",
+        "year": "2023-2026",
+        "skills_developed": [
+            "Learning Java",
+            "Plugin development for minecraft using Spigot"
+        ],
+        "languages": [
+            "Java",
+            "HTML",
+            "CSS",
+            "JavaScript",
+            "Node.js",
+        ],
+        "assets": [
+            {"desc": "Discord webhook messages sent with information from the minecraft server", "filename": "minecraftplugin_image1.PNG"},
+        ],
+        "private": true
+    },
+    {
+        name: "Canvas (LMS) Module List",
+        description: "A chrome extension I made to improve Canvas for my university studies. By default, modules are only listed on the 'modules' page itself on Canvas. I created this extension to list the modules on the side panel to the left.\
+        Partial inspiration came from the previous UniSA moodle, in which the modules were accessible on the side. Though even then, it was frustrating having to return to one page to navigate to a different place. With this extension, all modules\
+        are listed on the side and topics can be collapsed.",
+        purpose: "personal",
+        year: "2026",
+        skills_developed: [],
+        languages: ["JavaScript"],
+        assets: [],
+        private: false
+    },
+    {
+        name: "Console Simulator Website",
+        description: "A fun attempt at making a \"console\" simulation sort of thing as a website. Accessible at console.markgurney.dev, it simulates a filesystem with some very basic commands available such as cat, ls, cd, and echo.",
+        purpose: "personal",
+        year: "2026",
+        skills_developed: [],
+        languages: ["Node.js", "Express.js"],
+        assets: [],
+        private: false
+    },
+    {
+        name: "MusicStash",
+        description: "Simple music player desktop app made with Electron. Download videos from YouTube into the library. Create new stashes (playlists), add any songs and control the playback speed. Discord Rich Presence can be enabled via settings tab.",
+        purpose: "personal",
+        year: "2025-2026",
+        skills_developed: [],
+        languages: ["Node.js", "Electron"],
+        assets: [],
+        private: false
+    },
+    {
         "name": "Adelaide Bus Notifier",
         "description": "Script to send webhooks to Discord when a vehicle from a configured list of vehicles is found in service.<br>Additionally, it sends a screenshot of my transport website to show where the vehicle is, without needing to do it's own work.",
         "purpose": "Personal",
@@ -113,24 +195,6 @@ const Projects = [
         "private": true
     },
     {
-        "name": "Gym Workout Tracker",
-        "description": "Basic website that reads and writes to a JSON file to keep track of gym sessions.",
-        "purpose": "Personal",
-        "year": "2023",
-        "skills_developed": [],
-        "languages": [
-            "HTML",
-            "CSS",
-            "JavaScript",
-            "Node.js",
-        ],
-        "assets": [
-            {"desc": "All previous workouts shown", "filename": "gymworkoutwebsite_image1.PNG"},
-            {"desc": "View/edit specific workout", "filename": "gymworkoutwebsite_image2.PNG"},
-        ],
-        "private": true
-    },
-    {
         "name": "TF2 Unboxing Simulator",
         "description": "Website for simulating unboxing cases in 'Team Fortress 2'. Uses localStorage in JavaScript to store items, and fake money for the user.",
         "purpose": "Personal",
@@ -156,55 +220,6 @@ const Projects = [
         // "github": "https://github.com/Superchicken962/tf2unboxsimulator",
         // "viewonline": "http://tf2unboxsimulator.uk.to/",
         "private": false
-    },
-    {
-        "name": "Minecraft Server Plugin + Logs Website",
-        "description": "Plugin I created while learning Java/Spigot MC for my minecraft server with friends. I also created a logs website, where the plugin would send POST requests of some events to the web server for logging.",
-        "purpose": "Personal",
-        "year": "2023",
-        "skills_developed": [
-            "Learning Java",
-            "Plugin development for minecraft using Spigot"
-        ],
-        "languages": [
-            "Java",
-            "HTML",
-            "CSS",
-            "JavaScript",
-            "Node.js",
-        ],
-        "assets": [
-            {"desc": "Discord webhook messages sent with information from the minecraft server", "filename": "minecraftplugin_image1.PNG"},
-        ],
-        "private": true
-    },
-    {
-        "name": "Adelaide Bus Tracker Website",
-        "description": "Uses the Adelaide Metro API to show arrivals at stops, live vehicles and vehicle information. Vehicle data is regularly monitored and saved to a database to show last performed trips and such.<br><br>Note: Images are very outdated, and are pending an update.",
-        "purpose": "School Assignment / Personal",
-        "year": "2023-2026",
-        "skills_developed": [
-            "Express.js",
-            "Relational Databases in SQL"
-        ],
-        "languages": [
-            "HTML",
-            "CSS",
-            "JavaScript",
-            "Node.js",
-        ],
-        "assets": [
-            {"desc": "List of vehicles in service", "filename": "adelaidebuswebsite_image1.PNG"},
-            {"desc": "Map of vehicles in service", "filename": "adelaidebuswebsite_image1_2.PNG"},
-            {"desc": "List of stops within 1km of geolocation (alternatively, search bar can be used)", "filename": "adelaidebuswebsite_image2.PNG"},
-            {"desc": "Stop information with next & previous arrivals and any service alerts that may apply to a route stopping there", "filename": "adelaidebuswebsite_image3.PNG"},
-            {"desc": "Favourite stops and vehicles for logged in users", "filename": "adelaidebuswebsite_image4.PNG"},
-            {"desc": "'Last seen' vehicle information - Vehicle positions are stored in the database when in service, then retrieved if not in service when accessing the page", "filename": "adelaidebuswebsite_image5.PNG"},
-            {"desc": "Trip information, including estimated next services as well as the vehicles that previously serviced the trip", "filename": "adelaidebuswebsite_image6.PNG"},
-            {"desc": "Live vehicle information - show vehicle position on map, with the next stops and it's punctuality", "filename": "adelaidebuswebsite_image7.PNG"},
-        ],
-        "private": false,
-        "viewonline": "https://adelaidebustracker.com/"
     },
     {
         "name": "Local File Music Player",

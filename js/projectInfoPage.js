@@ -51,7 +51,12 @@ function loadProjectToPage(projectIdx) {
     const container = document.querySelector(".content .projectInfo");
     container.innerHTML = `
         <h1>${p.name} <span class="year">${p.year}</span></h1>
-        <span class="languages">${p.languages.map(language => `<span class="language ${language}"><span class="language_icon useIcon" style="background-image: url(${languageInfo[language].icon}); background-color: ${languageInfo[language].colour}"></span> ${language}</span>`).join("")}</span>
+        <span class="languages">${p.languages.map(language => {
+            const iconUrl = languageInfo[language]?.icon;
+            const colour = languageInfo[language]?.colour;
+
+            return `<span class="language ${language}"><span class="language_icon useIcon" style="background-image: url(${iconUrl}); background-color: ${colour}"></span> ${language}</span>`;
+        }).join("")}</span>
         <hr>
 
         <p>${p.description}</p>

@@ -25,7 +25,12 @@ function updateProjectsList() {
 
                 <div class="languages">
                     <!-- Remove 'useIcon' from span class to use coloured circles instead -->
-                    ${project.languages.map(language => `<span class="language ${language}"><span class="language_icon useIcon" style="background-image: url(${languageInfo[language].icon}); background-color: ${languageInfo[language].colour}"></span> ${language}</span>`).join("")}
+                    ${project.languages.map(language => {
+                        const iconUrl = languageInfo[language]?.icon;
+                        const colour = languageInfo[language]?.colour;
+
+                        return `<span class="language ${language}"><span class="language_icon useIcon" style="background-image: url(${iconUrl}); background-color: ${colour}"></span> ${language}</span>`;
+                    }).join("")}
                 </div>
 
                 <div class="badges">
