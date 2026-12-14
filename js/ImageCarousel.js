@@ -53,6 +53,7 @@ class ImageCarousel {
         }).join("");
 
         this.#initImageSwipe();
+        this.#initClickImageExpand();
 
         // Hide buttons if there is no more than 1 image.
         const { next, prev } = this.#getButtons();
@@ -64,6 +65,8 @@ class ImageCarousel {
             prev?.classList.add("hidden");
         }
     }
+
+    #swiping = false;
 
     /**
      * Initialises swipe to change image.
@@ -84,6 +87,7 @@ class ImageCarousel {
                 return;
             }
 
+            this.#swiping = true;
             const dir = (diff > 0) ? "right" : "left";
 
             if (dir == "left") {
@@ -98,7 +102,14 @@ class ImageCarousel {
             startDragX = ev.changedTouches[0].screenX;
         }));
         this.#element.querySelectorAll(".images .image").forEach(el => el.addEventListener("touchend", (ev) => {
-            const dir = ((ev.changedTouches[0].screenX - startDragX) > 0) ? "right" : "left";
+            const diff = (ev.changedTouches[0].screenX - startDragX);
+
+            if (Math.abs(diff) <= 5) {
+                return;
+            }
+            this.#swiping = true;
+
+            const dir = (diff > 0) ? "right" : "left";
 
             if (dir == "left") {
                 this.next();
@@ -106,9 +117,42 @@ class ImageCarousel {
                 this.previous();
             }
         }));
+    }
+
+    /**
+     * Initialises clicking images to expand them.
+     */
+    #initClickImageExpand() {
+        // Create / init backdrop.
+        const bgElement = document.createElement("div");
+        bgElement.className = "imageBackground pageBackdrop";
+
+        // When backdrop is clicked, unexpand image.
+        bgElement.addEventListener("click", () => unexpand());
+
+        const unexpand = () => {
+            this.#element.querySelectorAll(".images .image").forEach(el => el.classList.remove("expanded", "preexpanded"));
+            bgElement?.remove();
+        }
 
         this.#element.querySelectorAll(".images .image").forEach(el => el.addEventListener("click", (ev) => {
-            // TODO: Expand image or something.
+            if (this.#swiping) {
+                this.#swiping = false;
+                return;
+            }
+
+            const expanded = (el.classList.contains("expanded"));
+            if (expanded) {
+                unexpand();
+                return;
+            }
+
+            // Add the class to all images so we can still move to next image while expanded.
+            this.#element.querySelectorAll(".images .image").forEach(el => el.classList.add("preexpanded"));
+            setTimeout(() => {
+                this.#element.querySelectorAll(".images .image").forEach(el => el.classList.add("expanded"));
+                document.body.appendChild(bgElement);
+            }, 100);
         }));
     }
 
