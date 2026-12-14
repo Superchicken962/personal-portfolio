@@ -1,3 +1,4 @@
+// This file is for the archive home page. Deprecated.
 let _run = true;
 
 if (typeof Pages == "undefined") {
