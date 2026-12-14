@@ -26,6 +26,13 @@ class ImageCarousel {
         this.#element.querySelector(".buttons .next").addEventListener("click", () => this.next());
     }
 
+    #getButtons() {
+        return {
+            next: this.#element.querySelector(".buttons .next"),
+            prev: this.#element.querySelector(".buttons .prev")
+        }
+    }
+
     /**
      * Add element to given container.
      * 
@@ -44,6 +51,16 @@ class ImageCarousel {
                 </div>
             `;
         }).join("");
+
+        // Hide buttons if there is no more than 1 image.
+        const { next, prev } = this.#getButtons();
+        if (this.#images.length > 1) {
+            next.classList.remove("hidden");
+            prev?.classList.remove("hidden");
+        } else {
+            next.classList.add("hidden");
+            prev?.classList.add("hidden");
+        }
     }
 
     /**

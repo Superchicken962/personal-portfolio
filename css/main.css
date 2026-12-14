@@ -555,3 +555,14 @@ footer {
 
 .imageCarousel .buttons .button.next { right: 10px; }
 .imageCarousel .buttons .button.prev { left: 10px; }
+
+a.link {
+    color: rgb(18, 138, 218);
+}
+a.link:hover {
+    color: rgb(7, 110, 179);
+}
+
+.hidden {
+    display: none !important;
+}

@@ -1,7 +1,9 @@
 const Projects = [
     {
         "name": "Adelaide Bus Tracker Website",
-        "description": "Uses the Adelaide Metro API to show arrivals at stops, live vehicles and vehicle information. Vehicle data is regularly monitored and saved to a database to show last performed trips and such.<br><br>Note: Images are very outdated, and are pending an update.",
+        "description": "Uses the Adelaide Metro API to show arrivals at stops, live vehicles and vehicle information. Vehicle data is regularly monitored and saved to a database to show last performed trips and such.<br><br>\
+        I am always striving to improve it, adding new features and working on existing ones! In recent months, the UI has been massively improved upon. More information can be found on the\
+        websites <a class='link' href='https://adelaidebustracker.com/updates' target='_blank'>updates page</a>.",
         "purpose": "School Assignment / Personal",
         "year": "2023-2026",
         "skills_developed": [
@@ -24,6 +26,10 @@ const Projects = [
             {"desc": "Last seen 'sectors' for a vehicle - shows punctuality across route over 8 sections", "filename": "adelaidebuswebsite_image6.PNG"},
             {"desc": "Trip information, with expandable stops list and the trip block which contains other trips that may be performed before/after this. Additionally, hovering over / clicking previous vehicles will show which trips it performed.", "filename": "adelaidebuswebsite_image7.PNG"},
             {"desc": "Live vehicle information - show vehicle position on map, with the next stops and it's punctuality", "filename": "adelaidebuswebsite_image8.PNG"},
+            {"desc": "Stops map showing all bus, tram and train stops, and showing the routes that stop there when clicked on.", "filename": "adelaidebuswebsite_image9.PNG"},
+            {"desc": "Route page for route '720' with timetable view.", "filename": "adelaidebuswebsite_image10.PNG"},
+            {"desc": "Page to browse all vehicles categorised by their 'builds' (chassis & body)", "filename": "adelaidebuswebsite_image11.PNG"},
+            {"desc": "Page for seeing all vehicles with a specific build", "filename": "adelaidebuswebsite_image12.PNG"},
         ],
         "private": false,
         "viewonline": "https://adelaidebustracker.com/"
@@ -67,7 +73,7 @@ const Projects = [
         purpose: "personal",
         year: "2026",
         skills_developed: [],
-        languages: ["Node.js", "Express.js"],
+        languages: ["Node.js"],
         assets: [],
         private: false
     },

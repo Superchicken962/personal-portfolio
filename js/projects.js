@@ -75,7 +75,9 @@ const languageInfo = {
     "JavaScript": {"colour": "yellow", "icon": "assets/languages/javascript.png"},
     "Node.js": {"colour": "green", "icon": "assets/languages/nodejs_2.png"},
     "C#": {"colour": "lime", "icon": "assets/languages/cs.png"},
-    "Java": {"colour": "goldenrod", "icon": "assets/languages/java.webp"}
+    "Java": {"colour": "goldenrod", "icon": "assets/languages/java.webp"},
+    "Electron": {"colour": "grey", "icon": "assets/languages/electron.webp"},
+    "Express.js": {"colour": "red", "icon": "assets/languages/expressjs.png"}
 };
 
 updateProjectsList();

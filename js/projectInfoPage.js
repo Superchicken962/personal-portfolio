@@ -29,7 +29,7 @@ function getActiveProject() {
     const url = new URL(window.location.href);
     const q = url.searchParams.get("p");
 
-    return q ? parseInt(q) : null;
+    return q ? q : null;
 }
 
 function loadProjectToPage(projectIdx) {
@@ -79,4 +79,6 @@ function loadProjectToPage(projectIdx) {
 
 // Load project on page load if specified in url.
 const preActive = getActiveProject();
-if (preActive != null) loadProjectToPage(preActive);
+// If we are given a name, search for the index and load using the found index.
+if (isNaN(preActive)) loadProjectToPage(Projects.findIndex(p => p.name == preActive));
+else if (preActive != null) loadProjectToPage(preActive);
