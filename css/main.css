@@ -490,18 +490,25 @@ footer {
     .projectInfoGrid .nav {
         grid-area: 1 / 1 / 6 / 2;
     }
+
+    .imageCarousel {
+        width: 40% !important;
+    }
 }
 
 .imageCarousel {
     position: relative;
-    margin: auto;
     width: 80%;
-    height: 450px;
+    height: 470px;
     overflow: hidden;
 }
 .imageCarousel .images {
     width: 100%;
     height: 100%;
+    background-color: var(--secondaryTheme);
+    padding: 8px 12px;
+    box-sizing: border-box;
+    margin: auto;
 }
 .imageCarousel .image {
     display: none;
@@ -521,7 +528,29 @@ footer {
     flex-shrink: 0;
 }
 .imageCarousel .image .label {
-    height: 30px;
+    height: 50px;
     margin: 10px 0;
     text-align: center;
 }
+
+.imageCarousel .buttons .button {
+    display: flex;
+    margin: auto;
+    position: absolute;
+    top:0;bottom:0;
+    background-color: var(--projectEvenTheme);
+    height: 30px;
+    width: 30px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+}
+.imageCarousel .buttons .button:hover {
+    background-color: var(--projectHoverBackground);
+    box-shadow: 0 0 10px aqua;
+    background-color: rgba(0, 255, 255, 0.2);
+    cursor: pointer;
+}
+
+.imageCarousel .buttons .button.next { right: 10px; }
+.imageCarousel .buttons .button.prev { left: 10px; }

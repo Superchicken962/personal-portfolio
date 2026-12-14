@@ -67,7 +67,7 @@ function loadProjectToPage(projectIdx) {
         
         images.addTo(container);
 
-        setInterval(() => images.next(), 2000);
+        // setInterval(() => images.next(), 2000);
     }
 }
 

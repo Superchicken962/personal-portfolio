@@ -17,10 +17,13 @@ class ImageCarousel {
             <div class="images"></div>
 
             <div class="buttons">
-                <div class="prev"><</div>
-                <div class="next">></div>
+                <div class="button prev"><i class="fa fa-arrow-left"></i></div>
+                <div class="button next"><i class="fa fa-arrow-right"></i></div>
             </div>
         `;
+
+        this.#element.querySelector(".buttons .prev").addEventListener("click", () => this.previous());
+        this.#element.querySelector(".buttons .next").addEventListener("click", () => this.next());
     }
 
     /**
@@ -55,17 +58,22 @@ class ImageCarousel {
 
     #currentImgIndex = 0;
 
-    next() {
+    #setIndex(idx) {
         const imgs = this.#element.querySelectorAll(".image");
-        this.#currentImgIndex = (this.#currentImgIndex + 1) % imgs.length;
 
         imgs.forEach(img => img.classList.remove("active"));
-        imgs[this.#currentImgIndex].classList.add("active");
+        imgs[idx].classList.add("active");
+    }
 
-        console.log(this.#currentImgIndex);
+    next() {
+        this.#currentImgIndex = (this.#currentImgIndex + 1) % this.#images.length;
+        this.#setIndex(this.#currentImgIndex);
     }
 
     previous() {
-        
+        if (this.#currentImgIndex == 0) this.#currentImgIndex = this.#images.length;
+
+        this.#currentImgIndex = (this.#currentImgIndex - 1) % this.#images.length;
+        this.#setIndex(this.#currentImgIndex);
     }
 }
