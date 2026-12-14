@@ -426,6 +426,7 @@ footer {
     padding: 8px 16px;
     border-radius: 15px;
     height: 20%;
+    min-height: 150px;
     overflow-y: auto;
 }
 .nav .links {

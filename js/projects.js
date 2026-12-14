@@ -29,7 +29,7 @@ function updateProjectsList() {
                         const iconUrl = languageInfo[language]?.icon;
                         const colour = languageInfo[language]?.colour;
 
-                        return `<span class="language ${language}"><span class="language_icon useIcon" style="background-image: url(${iconUrl}); background-color: ${colour}"></span> ${language}</span>`;
+                        return `<span class="language ${language}"><span class="language_icon useIcon" style="background-image: url(../${iconUrl}); background-color: ${colour}"></span> ${language}</span>`;
                     }).join("")}
                 </div>
 
@@ -45,7 +45,7 @@ function updateProjectsList() {
 
             // updateProjectInfo(projectIndex, ".projects");
             // window.history.pushState(null, null, "projects.html");
-            window.location = `projectInfo.html?p=${projectIndex}`;
+            window.location = `projects.html?p=${projectIndex}`;
         }
 
         // 'stopPropagation' for each button that opens a url. This stops the div from registering a click when the button is clicked, so the user does not open the project as well as visiting the github repository
